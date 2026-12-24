@@ -14,12 +14,12 @@ public sealed class HlsMediaPlaylist(
     public HlsPlaylistType? PlaylistType { get; } = playlistType;
     public bool HasEndList { get; } = hasEndList;
     public IReadOnlyList<HlsSegment> Segments { get; } = Array.AsReadOnly(segments.ToArray());
-    public TimeSpan Duration => Segments.Count == 0 ? TimeSpan.Zero : Segments[^1].EndTime;
+    public TimeSpan Duration 
+        => Segments.Count == 0 ? TimeSpan.Zero : Segments[^1].EndTime;
     public bool IsVod => PlaylistType == HlsPlaylistType.Vod;
     public bool IsEvent => PlaylistType == HlsPlaylistType.Event;
     public bool IsLive => !HasEndList;
-    public HlsSegment? FindSegmentLinear(TimeSpan position) => Segments.FirstOrDefault(segment => segment.Contains(position));
-    public HlsSegment? FindSegmentBinary(TimeSpan position)
+    public HlsSegment? FindSegment(TimeSpan position)
     {
         if (position < TimeSpan.Zero || position >= Duration)
             return null;

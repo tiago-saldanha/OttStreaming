@@ -8,6 +8,5 @@ public sealed record HlsSegment(
     TimeSpan StartTime)
 {
     public TimeSpan EndTime => StartTime + Duration;
-
     public bool Contains(TimeSpan position) => position >= StartTime && position < EndTime;
 }

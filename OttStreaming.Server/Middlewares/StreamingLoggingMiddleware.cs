@@ -2,15 +2,8 @@ using System.Diagnostics;
 
 namespace OttStreaming.Server.Middlewares;
 
-public sealed class StreamingLoggingMiddleware
+public sealed class StreamingLoggingMiddleware(RequestDelegate _next)
 {
-    private readonly RequestDelegate _next;
-
-    public StreamingLoggingMiddleware(RequestDelegate next)
-    {
-        _next = next;
-    }
-
     public async Task InvokeAsync(HttpContext context)
     {
         if (!context.Request.Path.StartsWithSegments("/hls"))
