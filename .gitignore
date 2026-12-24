@@ -504,3 +504,6 @@ ffprobe.exe
 # Local environment
 .env
 .env.local
+
+# BenchmarkDotNet generated artifacts
+BenchmarkDotNet.Artifacts/

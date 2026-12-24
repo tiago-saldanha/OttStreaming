@@ -13,12 +13,10 @@ contentTypeProvider.Mappings[".mp4"] = "video/mp4";
 
 app.UseMiddleware<StreamingLoggingMiddleware>();
 
-app.UseStaticFiles(
-    new StaticFileOptions
-    {
-        ContentTypeProvider = contentTypeProvider
-    }
-);
+app.UseStaticFiles(new StaticFileOptions
+{
+    ContentTypeProvider = contentTypeProvider
+});
 
 app.MapGet("/", () => "OTT Streaming Server is running!");
 
