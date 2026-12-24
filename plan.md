@@ -43,13 +43,34 @@ O projeto tem caráter educacional e experimental. Cada etapa deve produzir uma 
 
 ### 04 — Parser de playlists HLS
 
-- [ ] Interpretar EXTINF e URIs dos segmentos de uma media playlist VOD.
-- [ ] Calcular duração total e intervalos temporais acumulados.
-- [ ] Localizar segmentos por posição temporal.
-- [ ] Validar limites, cultura numérica e entradas inválidas.
-- [ ] Adicionar testes unitários para o parser.
+- [x] Modelar segmentos e playlists de mídia HLS.
+- [x] Interpretar tags básicas de playlists VOD, EVENT e Live.
+- [x] Interpretar EXTINF e URIs dos segmentos.
+- [x] Calcular duração total e intervalos temporais acumulados.
+- [x] Implementar busca binária de segmentos com complexidade O(log n).
+- [x] Comparar busca linear e binária com BenchmarkDotNet.
+- [x] Validar desempenho com até um milhão de segmentos.
+- [x] Validar limites, cultura numérica e entradas inválidas.
+- [x] Adicionar testes unitários com xUnit.
 
-**Aceite:** localizar corretamente o segmento correspondente a uma posição válida, inclusive nas fronteiras.
+**Aceite:** localizar corretamente o segmento correspondente
+a uma posição válida, inclusive nas fronteiras.
+
+**Decisões técnicas:**
+
+- Utilizar busca binária para localização temporal.
+- Manter os benchmarks separados do servidor.
+- Proteger a coleção de segmentos contra alterações externas.
+- Manter o parser simples e evoluí-lo conforme a necessidade.
+
+**Limitações e evoluções futuras:**
+
+- Suporte a master playlists e variantes ABR.
+- Suporte a atributos complexos de tags HLS.
+- Suporte a segmentos de inicialização fMP4.
+- Suporte a byte ranges e descontinuidades.
+- Validação mais rigorosa da especificação HLS.
+- Avaliação de desempenho e alocações do parser.
 
 ### 05 — Direct Play e HTTP Range
 
